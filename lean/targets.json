@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235441-3292-DubinskyChaoMassriTaubinSpanningCycleIntersection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ and $H$ be finite simple undirected graphs with the same number $n\\ge 2$ of vertices and the same number $m$ of edges. Put $\\nu=m-n+1$. If $G$ is $\\nu$-regular and $H$ is connected, prove that\n$$\n\\cap(G)\\le \\cap(H).\n$$",
+          "title": "Dubinsky–Chao–Massri–Taubin Conjecture 17 on minimum spanning tree cycle intersection",
+          "value": "The comparison shows that a $\\nu$-regular graph attains the minimum intersection number among connected graphs of the same order and size. Corollary 18 expresses this lower bound in terms of $n$ and $m$."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 是有限无向简单图，顶点数均为 $n\\ge 2$，边数均为 $m$。令 $\\nu=m-n+1$。若 $G$ 是 $\\nu$-正则图，且 $H$ 连通，证明\n$$\n\\cap(G)\\le \\cap(H).\n$$",
+          "title": "最小生成树环相交数比较（Dubinsky–Chao–Massri–Taubin 猜想 17）",
+          "value": "这一比较表明，$\\nu$-正则图在顶点数和边数固定的连通图中达到最小相交数。推论 18 用 $n$ 和 $m$ 表示这个下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manuel Dubinsky",
+          "Kun-Mao Chao",
+          "César Massri",
+          "Gabriel Taubin"
+        ],
+        "locator": "§4, Conjecture 17, printed and PDF p. 9. Definitions 14–15 are on pp. 7–8. The fundamental cycles and intersection number are defined in §2.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "The comparison also appears as Conjecture 22 of Dubinsky, Massri and Taubin, arXiv:2301.07643v2. Dubinsky, Chao, Massri and Taubin state the fixed-order and fixed-size comparison in Conjecture 17. Their Lemma 16 gives the strict comparison against graphs with a universal vertex that fail the regularity condition. The cited fixed TrureTuring theorem proves Conjecture 17 for all connected comparison graphs.",
+        "revision": "61bed67b427cda17a7245ec004f3af6f32779a5c",
+        "sha256": "f82b45498874d6c492aed5c89365a21a20e533329b7655e5fe00f0bd97f6696f"
+      },
+      "state": "preparing",
+      "target_digest": "94346c065ee13670e46ea9fec28d6d839974b7a515376d01e2e17c1a9852a0a1"
+    }
+  }
 }
