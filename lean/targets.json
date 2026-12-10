@@ -24,6 +24,30 @@
           "value": "这一比较表明，$\\nu$-正则图在顶点数和边数固定的连通图中达到最小相交数。推论 18 用 $n$ 和 $m$ 表示这个下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The divisor n−1 must be positive and n=2 is included. At m=n−1 there are no chords, so both minima are zero. The fixed upstream result also includes the single-vertex case.",
+        "correspondence": {
+          "conclusion": "The target asserts mstci G ≤ mstci H, where each mstci is the least attained number of intersecting unordered pairs over all spanning trees. The direction permits equality.",
+          "correspondence": "All seven clauses are anchored to verbatim frozen README and Target.lean substrings. The decoded English and Chinese fields have equivalent mathematical content and all their formula occurrences agree with the same-version KaTeX evidence.",
+          "definitions": "Section 2.1 defines the tree-cycles and nonempty pairwise intersections. Definitions 14–15 give a universal vertex with noncentral degrees q+1 or q+2 using the quotient of 2ν by n−1. The target defines the same trees, chords, cycles, score, minimum and regularity.",
+          "hypotheses": "The target quantifies over independent finite vertex types and simple graphs, requires common order at least two, common edge count, regularity of G and connectivity of H. A universal vertex makes G connected, ensuring the natural edge subtraction agrees with the cyclomatic number.",
+          "reviewer": "site-review-WrbiFucNvNiuU3X3zvzYcyDOrp-wyVotnlwb4r-vP1M",
+          "scope": "This is Conjecture 17 on the domain of its Euclidean division. The archive registers the earlier equivalent Conjecture 22. Corollary 18 and the concluding lower bound follow from it, while the complexity of MSTCI on general connected graphs is separately recorded as unresolved.",
+          "source_statement": "arXiv:2404.17428v1, §4, Conjecture 17 on printed and PDF p. 9 compares ν-regular G with connected H of equal order and size. The frozen README includes n≥2 to make the division in Definitions 14–15 meaningful."
+        },
+        "dependencies": "The frozen statement imports Mathlib only and uses SimpleGraph, Fintype, Sym2, unique tree paths, Finset and Nat.find. The candidate proof imports the fixed TrureTuring module and applies its result. Elaboration and proof verification are pending on the server and topic CI.",
+        "domains": "Finite simple undirected graphs on arbitrary finite vertex types V and W, with spanning trees on the full vertex types, unordered edges and natural cardinalities.",
+        "evidence": {
+          "audit_sha256": "143d33ac9e71d8f1bc185eddd12b2589cd226b9faf75b0cafc0c513ba32282eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45224dcd9fc782e1075226d303237d8cb33ebac5ca8c0e123ff7814e07a0feee"
+        },
+        "nonvacuity": "Stars on any order n≥2 compared with themselves satisfy the regularity, connectivity and size hypotheses. A complete graph on four vertices also satisfies the balanced-degree condition and has positive score.",
+        "preparer": "site-publication-61bed67b427cda17a7245ec004f3af6f32779a5c",
+        "reviewer": "site-review-WrbiFucNvNiuU3X3zvzYcyDOrp-wyVotnlwb4r-vP1M",
+        "source_sha256": "f82b45498874d6c492aed5c89365a21a20e533329b7655e5fe00f0bd97f6696f",
+        "target_digest": "94346c065ee13670e46ea9fec28d6d839974b7a515376d01e2e17c1a9852a0a1"
+      },
       "source": {
         "authors": [
           "Manuel Dubinsky",
@@ -37,7 +61,7 @@
         "revision": "61bed67b427cda17a7245ec004f3af6f32779a5c",
         "sha256": "f82b45498874d6c492aed5c89365a21a20e533329b7655e5fe00f0bd97f6696f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "94346c065ee13670e46ea9fec28d6d839974b7a515376d01e2e17c1a9852a0a1"
     }
   }
