@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ and $H$ be finite simple undirected graphs with the same number $n\\ge 2$ of vertices and the same number $m$ of edges.",
+      "id": "domain",
+      "lean_fragment": "  ∀ {V : Type u} {W : Type v} [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    2 ≤ Fintype.card V →\n    DubinskyChaoMassriTaubinTarget.NuRegular G →\n    H.Connected →\n    Fintype.card V = Fintype.card W →\n    G.edgeSet.ncard = H.edgeSet.ncard →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\nu=m-n+1$.",
+      "id": "cyclomatic-division",
+      "lean_fragment": "  let q := 2 * (G.edgeFinset.card - (Fintype.card V - 1)) / (Fintype.card V - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $2\\nu=q(n-1)+r$ with $0\\le r<n-1$. The graph $G$ is $\\nu$-regular if it has a vertex $u$ adjacent to every other vertex, and each vertex other than $u$ has degree $q+1$ or $q+2$ in $G$.",
+      "id": "regularity",
+      "lean_fragment": "def DubinskyChaoMassriTaubinTarget.NuRegular {V : Type u} [Fintype V]\n    (G : SimpleGraph V) : Prop :=\n  let q := 2 * (G.edgeFinset.card - (Fintype.card V - 1)) / (Fintype.card V - 1)\n  ∃ a : V, G.IsUniversal a ∧ ∀ x ≠ a, G.degree x = q + 1 ∨ G.degree x = q + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For either graph $X$ and any spanning tree $T$ of $X$, each edge outside $T$ gives a fundamental cycle by adjoining the edge to the unique path in $T$ between its endpoints.",
+      "id": "fundamental-cycles",
+      "lean_fragment": "def DubinskyChaoMassriTaubinTarget.SpanningTree {V : Type u} (G : SimpleGraph V) :=\n  {T : SimpleGraph V // T ≤ G ∧ T.IsTree}\n\n/-- The edges of the ambient graph outside the spanning tree. -/\nnoncomputable def DubinskyChaoMassriTaubinTarget.chords {V : Type u} [Fintype V]\n    (G T : SimpleGraph V) : Finset (Sym2 V) :=\n  G.edgeFinset \\ T.edgeFinset\n\n/-- A chord together with the unique tree path between its endpoints. -/\nnoncomputable def DubinskyChaoMassriTaubinTarget.fundamentalCycle\n    {V : Type u} {T : SimpleGraph V} (hT : T.IsTree) (c : Sym2 V) : Finset (Sym2 V) :=\n  let p := (hT.existsUnique_path c.out.1 c.out.2).exists.choose\n  insert c p.edges.toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The score $\\cap_X(T)$ is the number of unordered pairs of distinct fundamental cycles that share a tree edge. Each pair is counted once, regardless of how many edges the cycles share.",
+      "id": "pair-score",
+      "lean_fragment": "noncomputable def DubinskyChaoMassriTaubinTarget.intersectingPairs\n    {V : Type u} [Fintype V] (G T : SimpleGraph V) (hT : T.IsTree) :\n    Finset (Finset (Sym2 V)) :=\n  ((DubinskyChaoMassriTaubinTarget.chords G T).powersetCard 2).filter fun pair =>\n    ∃ e ∈ T.edgeFinset, ∀ c ∈ pair,\n      e ∈ DubinskyChaoMassriTaubinTarget.fundamentalCycle hT c\n\n/-- The number of intersecting unordered pairs for a spanning tree. -/\nnoncomputable def DubinskyChaoMassriTaubinTarget.score\n    {V : Type u} [Fintype V] (G : SimpleGraph V)\n    (T : DubinskyChaoMassriTaubinTarget.SpanningTree G) : ℕ :=\n  (DubinskyChaoMassriTaubinTarget.intersectingPairs G T.1 T.2.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\cap(X)=\\min_T\\cap_X(T)$ over all spanning trees $T$ of $X$.",
+      "id": "minimum",
+      "lean_fragment": "noncomputable def DubinskyChaoMassriTaubinTarget.mstci\n    {V : Type u} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  if h : ∃ j, ∃ T : DubinskyChaoMassriTaubinTarget.SpanningTree G,\n    DubinskyChaoMassriTaubinTarget.score G T = j then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $G$ is $\\nu$-regular and $H$ is connected, prove that\n$$\n\\cap(G)\\le \\cap(H).\n$$",
+      "id": "comparison",
+      "lean_fragment": "    DubinskyChaoMassriTaubinTarget.NuRegular G →\n    H.Connected →\n    Fintype.card V = Fintype.card W →\n    G.edgeSet.ncard = H.edgeSet.ncard →\n    DubinskyChaoMassriTaubinTarget.mstci G ≤ DubinskyChaoMassriTaubinTarget.mstci H",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-61bed67b427cda17a7245ec004f3af6f32779a5c",
+  "reading": {
+    "en": {
+      "contribution": "The target records the full fixed-order and fixed-size comparison on the domain of the published division. It uses the actual degree-balance property and the least attained count of intersecting fundamental-cycle pairs.",
+      "credit": "Conjecture 17 is due to Manuel Dubinsky, Kun-Mao Chao, César Massri and Gabriel Taubin in arXiv:2404.17428v1. The archive identifies the same Conjecture 22 by Dubinsky, Massri and Taubin in arXiv:2301.07643v2. The fixed TrureTuring declaration supplies the later formal proof.",
+      "motivation": "The fundamental cycles of a spanning tree give a cycle basis. Their pairwise intersections govern sparsity of the cycle-intersection matrix, which motivates sparse linear solvers for discrete 1-form integration.",
+      "statement": "Let $G$ and $H$ be finite simple undirected graphs with the same number $n\\ge 2$ of vertices and the same number $m$ of edges. Put $\\nu=m-n+1$. If $G$ is $\\nu$-regular and $H$ is connected, prove that\n$$\n\\cap(G)\\le \\cap(H).\n$$",
+      "title": "Dubinsky–Chao–Massri–Taubin Conjecture 17 on minimum spanning tree cycle intersection"
+    },
+    "zh": {
+      "contribution": "形式化目标保留原文除法定义域内固定顶点数和边数的完整比较，采用全邻接顶点与度数均衡的性质，并在实际存在的生成树上取相交基本环无序对数的最小值。",
+      "credit": "Manuel Dubinsky、Kun-Mao Chao、César Massri 和 Gabriel Taubin 在 arXiv:2404.17428v1 第 9 页提出猜想 17。档案登记 Dubinsky、Massri 和 Taubin 在 arXiv:2301.07643v2 的等价猜想 22。固定 TrureTuring 声明是后续形式化解答，单独归功。",
+      "motivation": "生成树的基本环构成环空间的一组基。相交基本环对数控制环相交矩阵的稀疏程度，原论文将其与离散一形式积分中的稀疏线性求解联系起来。",
+      "statement": "设 $G$ 和 $H$ 是有限无向简单图，顶点数均为 $n\\ge 2$，边数均为 $m$。令 $\\nu=m-n+1$。若 $G$ 是 $\\nu$-正则图，且 $H$ 连通，证明\n$$\n\\cap(G)\\le \\cap(H).\n$$",
+      "title": "最小生成树环相交数比较（Dubinsky–Chao–Massri–Taubin 猜想 17）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235441-3292-DubinskyChaoMassriTaubinSpanningCycleIntersection",
+  "review_scope": {
+    "boundary_cases": "The divisor n−1 must be positive and n=2 is included. At m=n−1 there are no chords, so both minima are zero. The fixed upstream result also includes the single-vertex case.",
+    "correspondence": {
+      "conclusion": "The target asserts mstci G ≤ mstci H, where each mstci is the least attained number of intersecting unordered pairs over all spanning trees. The direction permits equality.",
+      "correspondence": "All seven clauses are anchored to verbatim frozen README and Target.lean substrings. The decoded English and Chinese fields have equivalent mathematical content and all their formula occurrences agree with the same-version KaTeX evidence.",
+      "definitions": "Section 2.1 defines the tree-cycles and nonempty pairwise intersections. Definitions 14–15 give a universal vertex with noncentral degrees q+1 or q+2 using the quotient of 2ν by n−1. The target defines the same trees, chords, cycles, score, minimum and regularity.",
+      "hypotheses": "The target quantifies over independent finite vertex types and simple graphs, requires common order at least two, common edge count, regularity of G and connectivity of H. A universal vertex makes G connected, ensuring the natural edge subtraction agrees with the cyclomatic number.",
+      "reviewer": "site-review-WrbiFucNvNiuU3X3zvzYcyDOrp-wyVotnlwb4r-vP1M",
+      "scope": "This is Conjecture 17 on the domain of its Euclidean division. The archive registers the earlier equivalent Conjecture 22. Corollary 18 and the concluding lower bound follow from it, while the complexity of MSTCI on general connected graphs is separately recorded as unresolved.",
+      "source_statement": "arXiv:2404.17428v1, §4, Conjecture 17 on printed and PDF p. 9 compares ν-regular G with connected H of equal order and size. The frozen README includes n≥2 to make the division in Definitions 14–15 meaningful."
+    },
+    "dependencies": "The frozen statement imports Mathlib only and uses SimpleGraph, Fintype, Sym2, unique tree paths, Finset and Nat.find. The candidate proof imports the fixed TrureTuring module and applies its result. Elaboration and proof verification are pending on the server and topic CI.",
+    "domains": "Finite simple undirected graphs on arbitrary finite vertex types V and W, with spanning trees on the full vertex types, unordered edges and natural cardinalities.",
+    "nonvacuity": "Stars on any order n≥2 compared with themselves satisfy the regularity, connectivity and size hypotheses. A complete graph on four vertices also satisfies the balanced-degree condition and has positive score.",
+    "preparer": "site-publication-61bed67b427cda17a7245ec004f3af6f32779a5c",
+    "reviewer": "site-review-WrbiFucNvNiuU3X3zvzYcyDOrp-wyVotnlwb4r-vP1M",
+    "source_sha256": "f82b45498874d6c492aed5c89365a21a20e533329b7655e5fe00f0bd97f6696f",
+    "target_digest": "94346c065ee13670e46ea9fec28d6d839974b7a515376d01e2e17c1a9852a0a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manuel Dubinsky",
+      "Kun-Mao Chao",
+      "César Massri",
+      "Gabriel Taubin"
+    ],
+    "locator": "§4, Conjecture 17, printed and PDF p. 9. Definitions 14–15 are on pp. 7–8. The fundamental cycles and intersection number are defined in §2.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "The comparison also appears as Conjecture 22 of Dubinsky, Massri and Taubin, arXiv:2301.07643v2. Dubinsky, Chao, Massri and Taubin state the fixed-order and fixed-size comparison in Conjecture 17. Their Lemma 16 gives the strict comparison against graphs with a universal vertex that fail the regularity condition. The cited fixed TrureTuring theorem proves Conjecture 17 for all connected comparison graphs.",
+    "revision": "61bed67b427cda17a7245ec004f3af6f32779a5c",
+    "sha256": "f82b45498874d6c492aed5c89365a21a20e533329b7655e5fe00f0bd97f6696f"
+  },
+  "source_digest": "f82b45498874d6c492aed5c89365a21a20e533329b7655e5fe00f0bd97f6696f",
+  "sources": {
+    "README.md": {
+      "sha256": "f82b45498874d6c492aed5c89365a21a20e533329b7655e5fe00f0bd97f6696f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph Finset\nopen scoped Classical\n\nuniverse u v\n\nnoncomputable local instance (priority := 2000) dubinskyChaoMassriTaubinEdgeFintype\n    {V : Type u} [Fintype V] (G : SimpleGraph V) : Fintype G.edgeSet :=\n  Fintype.ofFinite _\n\n/-- A tree on the whole vertex type with all its edges in the ambient graph. -/\ndef DubinskyChaoMassriTaubinTarget.SpanningTree {V : Type u} (G : SimpleGraph V) :=\n  {T : SimpleGraph V // T ≤ G ∧ T.IsTree}\n\n/-- The edges of the ambient graph outside the spanning tree. -/\nnoncomputable def DubinskyChaoMassriTaubinTarget.chords {V : Type u} [Fintype V]\n    (G T : SimpleGraph V) : Finset (Sym2 V) :=\n  G.edgeFinset \\ T.edgeFinset\n\n/-- A chord together with the unique tree path between its endpoints. -/\nnoncomputable def DubinskyChaoMassriTaubinTarget.fundamentalCycle\n    {V : Type u} {T : SimpleGraph V} (hT : T.IsTree) (c : Sym2 V) : Finset (Sym2 V) :=\n  let p := (hT.existsUnique_path c.out.1 c.out.2).exists.choose\n  insert c p.edges.toFinset\n\n/-- Unordered pairs of distinct chords whose fundamental cycles share a tree edge. -/\nnoncomputable def DubinskyChaoMassriTaubinTarget.intersectingPairs\n    {V : Type u} [Fintype V] (G T : SimpleGraph V) (hT : T.IsTree) :\n    Finset (Finset (Sym2 V)) :=\n  ((DubinskyChaoMassriTaubinTarget.chords G T).powersetCard 2).filter fun pair =>\n    ∃ e ∈ T.edgeFinset, ∀ c ∈ pair,\n      e ∈ DubinskyChaoMassriTaubinTarget.fundamentalCycle hT c\n\n/-- The number of intersecting unordered pairs for a spanning tree. -/\nnoncomputable def DubinskyChaoMassriTaubinTarget.score\n    {V : Type u} [Fintype V] (G : SimpleGraph V)\n    (T : DubinskyChaoMassriTaubinTarget.SpanningTree G) : ℕ :=\n  (DubinskyChaoMassriTaubinTarget.intersectingPairs G T.1 T.2.2).card\n\n/-- The least score attained by a spanning tree, with a zero default if there is none. -/\nnoncomputable def DubinskyChaoMassriTaubinTarget.mstci\n    {V : Type u} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  if h : ∃ j, ∃ T : DubinskyChaoMassriTaubinTarget.SpanningTree G,\n    DubinskyChaoMassriTaubinTarget.score G T = j then Nat.find h else 0\n\n/-- A universal vertex and balanced degrees on the other vertices, as in Definition 14. -/\ndef DubinskyChaoMassriTaubinTarget.NuRegular {V : Type u} [Fintype V]\n    (G : SimpleGraph V) : Prop :=\n  let q := 2 * (G.edgeFinset.card - (Fintype.card V - 1)) / (Fintype.card V - 1)\n  ∃ a : V, G.IsUniversal a ∧ ∀ x ≠ a, G.degree x = q + 1 ∨ G.degree x = q + 2\n\n/-- Conjecture 17 of arXiv:2404.17428v1, on the domain of its Euclidean division. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type u} {W : Type v} [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    2 ≤ Fintype.card V →\n    DubinskyChaoMassriTaubinTarget.NuRegular G →\n    H.Connected →\n    Fintype.card V = Fintype.card W →\n    G.edgeSet.ncard = H.edgeSet.ncard →\n    DubinskyChaoMassriTaubinTarget.mstci G ≤ DubinskyChaoMassriTaubinTarget.mstci H\n",
+    "state": "preparing",
+    "target_digest": "94346c065ee13670e46ea9fec28d6d839974b7a515376d01e2e17c1a9852a0a1"
+  },
+  "target_id": "proposition"
+}
