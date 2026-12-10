@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order inequality makes the divisor n−1 positive for both graphs by equality of orders. Order two remains included.",
+      "clause": "domain",
+      "conclusion": "Each pair has a common n and m and hence the common cyclomatic number defining the fixed-order and fixed-size comparison.",
+      "definitions": "SimpleGraph gives symmetric loopless adjacency. Fintype.card counts vertices and edgeSet.ncard counts unordered edges.",
+      "dependencies": "Mathlib supplies finite types, simple graphs and finite cardinalities of their unordered edge sets.",
+      "hypotheses": "The target requires order at least two, equality of orders and equality of edge counts. G is regular in the stated sense and H is connected.",
+      "nonvacuity": "Both graphs can be the two-vertex single-edge graph, which is connected and has a universal vertex and other degree one.",
+      "quantifiers": "The comparison quantifies over arbitrary pairs G and H on independently chosen finite vertex types V and W.",
+      "scope_and_credit": "Conjecture 17 on p. 9 of arXiv:2404.17428v1 requires exactly the two size equalities and the two graph conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m=n−1, ν=q=r=0. When n=2, the divisor is one and the remainder is zero.",
+      "clause": "cyclomatic-division",
+      "conclusion": "The natural quotient equals the q in Definitions 14–15. The remainder exists uniquely in the range 0≤r<n−1 and is determined by q.",
+      "definitions": "Section 2.1 defines ν=m−n+1. The target uses m−(n−1) and computes the natural quotient of twice that number by n−1.",
+      "dependencies": "Natural subtraction agrees with ordinary subtraction on this domain. Natural division by a positive natural supplies the required quotient.",
+      "hypotheses": "The universal vertex ensures m≥n−1 for G, and H is connected with the same size. The common order is at least two.",
+      "nonvacuity": "The two-vertex one-edge graph gives q=0 and a genuine instance of the regularity condition.",
+      "quantifiers": "For every admissible pair the common vertex and edge counts determine ν and the integer quotient and remainder of 2ν by n−1.",
+      "scope_and_credit": "The cyclomatic number is defined in §2.1 p. 3 and the integer division appears in Definitions 14–15 pp. 7–8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When r=0, the degree sum forces every noncentral degree to equal q+1. When ν=0, every noncentral degree equals one.",
+      "clause": "regularity",
+      "conclusion": "Exactly the condition in Definition 14 is encoded. The degree sum in G−{a} is 2ν, so the counts of other vertices of degree q+1 and q+2 are n−1−r and r as in Definition 15.",
+      "definitions": "G.IsUniversal means adjacency to every other vertex. G.degree x measures degree in the original graph, including the edge to a.",
+      "dependencies": "The predicate uses the Mathlib universal-vertex predicate, vertex degree, edge count, and natural arithmetic.",
+      "hypotheses": "The quotient q is the one computed from 2ν and n−1. The witness a supplies a spanning star, so G is connected.",
+      "nonvacuity": "A star on any n≥2 vertices has a universal center, ν=0 and every other vertex of degree one, so this predicate has examples.",
+      "quantifiers": "There exists a universal vertex a and each vertex x distinct from a must satisfy one of the two permitted degree equalities.",
+      "scope_and_credit": "Definition 14 on p. 7 gives the primary characterization. Definition 15 on p. 8 gives the equivalent degree multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the graph is itself a tree, there are no chords or fundamental cycles. Every genuine chord has two distinct endpoints and a unique path in the spanning tree.",
+      "clause": "fundamental-cycles",
+      "conclusion": "The selected path runs between the endpoints of the chord, and insertion forms the fundamental cycle of §2.1. Different chords give different cycles because each cycle contains its own unique chord.",
+      "definitions": "SpanningTree is a subtype of graphs on the full vertex type with T≤G and T.IsTree. chords is the ambient-edge set difference, and fundamentalCycle inserts the chord into the unique tree-path edge set.",
+      "dependencies": "Mathlib IsTree and existsUnique_path provide the unique path, and Sym2 and Finset represent unordered edges and their finite sets.",
+      "hypotheses": "The spanning tree subtype supplies connectedness and acyclicity, and each chord is an ambient edge outside the spanning tree.",
+      "nonvacuity": "Every admissible graph has a spanning tree since G has a universal vertex and H is connected. A triangle has a fundamental cycle for each spanning tree.",
+      "quantifiers": "For either ambient graph and any spanning tree, each edge outside that tree determines one fundamental cycle.",
+      "scope_and_credit": "The four-author paper specifies cycle-edges, tree-edges and tree-cycles in §2.1 p. 3 and in the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tree or a graph with one chord has score zero. Multiple shared tree edges still contribute the single pair once.",
+      "clause": "pair-score",
+      "conclusion": "The filter selects each pair having any shared tree edge and card counts it once, even if more than one tree edge is shared. This is precisely the paper’s nonempty pairwise intersection count.",
+      "definitions": "powersetCard 2 gives unordered distinct pairs of chords. Each fundamental cycle contains precisely one chord, so such pairs index exactly the distinct fundamental-cycle pairs.",
+      "dependencies": "Finset.powersetCard, filter and card count two-element subsets with the stated existential property. Sym2 identifies unordered graph edges.",
+      "hypotheses": "Two different chords cannot be a common edge of the corresponding cycles. Their other edges lie in the tree, so a shared edge must be a tree edge.",
+      "nonvacuity": "A star spanning tree of K4 gives three leaf-to-leaf chords whose fundamental cycles have shared tree edges, so the score can be positive.",
+      "quantifiers": "For each spanning tree, the score ranges over two-element subsets of its chords and tests existence of a common tree edge in both cycles.",
+      "scope_and_credit": "The count is defined in §2.1 p. 3. Lemmas 2–3 and the discussion after Corollary 4, p. 4, explain why duplicated pair intersections must be counted once.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an ambient tree the graph itself is a spanning tree with zero score. The fallback branch is outside the connected comparison domain.",
+      "clause": "minimum",
+      "conclusion": "The least attained score is the minimum over spanning trees in the definition of the graph intersection number. It has both a lower-bound property and a witness of attainment.",
+      "definitions": "Nat.find gives the least attained score among the witnesses of existence, with value zero in the branch for an empty spanning tree type.",
+      "dependencies": "Mathlib delivers the existence of spanning trees and Nat.find supplies the least natural witness including attainment.",
+      "hypotheses": "A universal vertex in G gives a spanning star, and the connectivity of H supplies a spanning tree of H, so both existence branches apply.",
+      "nonvacuity": "A star of order at least two is an example with an actual spanning tree, empty chord set and attained zero minimum.",
+      "quantifiers": "For each fixed ambient graph the definition ranges over all spanning trees and all natural numbers that occur as their scores.",
+      "scope_and_credit": "Section 1 p. 3 introduces MSTCI as minimization of the pair count, and §2.1 p. 3 denotes the optimum by ∩(G).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2, connected simple graphs have one edge and zero score. At m=n−1 both minima are zero. The fixed upstream theorem additionally covers n=1.",
+      "clause": "comparison",
+      "conclusion": "The formula mstci G ≤ mstci H has the precise non-strict direction ∩(G)≤∩(H), allowing equality with other minimizers as observed on p. 9.",
+      "definitions": "NuRegular is Definition 14, H.Connected expresses graph connectivity, and mstci minimizes the actual count of unordered intersecting pairs.",
+      "dependencies": "The target imports Mathlib only. The cited upstream result has the same four source premises and corresponding definitions, and the candidate introduces the extra order hypothesis before applying it.",
+      "hypotheses": "G is ν-regular and H is connected, with equal finite orders and sizes. The target includes n≥2, the domain of the division of Definitions 14–15.",
+      "nonvacuity": "Stars compared with themselves satisfy all premises at every order at least two. K4 also satisfies regularity and gives a positive score example.",
+      "quantifiers": "For every pair of graphs satisfying the regularity, connectivity and equal-cardinality premises, the conclusion compares their two separately minimized scores.",
+      "scope_and_credit": "Conjecture 17 on p. 9 is the four-author paper’s conjecture. Corollary 18 is its consequence. The earlier Conjecture 22 is registered in the fixed archive and the later TrureTuring formal proof is separately credited.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45224dcd9fc782e1075226d303237d8cb33ebac5ca8c0e123ff7814e07a0feee",
+  "repository": "lean4human/L4H-20261209-235441-3292-DubinskyChaoMassriTaubinSpanningCycleIntersection",
+  "reviewer_operation": "site-review-WrbiFucNvNiuU3X3zvzYcyDOrp-wyVotnlwb4r-vP1M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper was checked throughout the introduction, §2.1, the discussion after Corollary 4, Definitions 14–15, Lemma 16, Conjecture 17, Corollary 18 and conclusion. The seven clauses account for every assertion in the frozen statement and assumptions: the finite graph domain, common cardinalities, cyclomatic number and division, regularity, spanning trees and fundamental cycles, unordered intersecting pairs counted once, attained minimum, and the stated inequality. The regularity clause anchors the quotient/remainder identity and the concluding comparison anchors connectivity and both size premises. Connectedness of G follows from its universal vertex. The positive divisor requirement is the domain of the published regularity definition. The archived earlier Conjecture 22 is the same question. The derived lower bound of Corollary 18 and its conclusion restatement are consequences, while the complexity class of MSTCI is independently unresolved in §1. The actual decoded English and Chinese fields contain 27 and 28 formula occurrences, respectively, all matching the supplied KaTeX 0.19.1 evidence with no warnings. The published Lean bytes and both frozen and candidate target files share the frozen target digest. All clause excerpts and Lean fragments were checked against literal frozen document substrings.",
+  "source_digest": "f82b45498874d6c492aed5c89365a21a20e533329b7655e5fe00f0bd97f6696f",
+  "target_id": "proposition"
+}
